@@ -1,6 +1,6 @@
 # Current — Electricity Billing System
 
-A responsive electricity billing dashboard with a Node.js API and PostgreSQL storage. It starts with no demo customers or bills. Dashboard totals and tables refresh after edits and poll the server every four seconds for changes from other browser sessions.
+A responsive electricity billing dashboard with an Express API and PostgreSQL storage. It starts with no demo customers or bills. Dashboard totals and tables refresh after edits and poll the server every four seconds for changes from other browser sessions.
 
 ## Features
 
@@ -12,31 +12,23 @@ A responsive electricity billing dashboard with a Node.js API and PostgreSQL sto
 - CSV export and JSON backup
 - PostgreSQL persistence and private API token protection
 
+## Deploy to Vercel
+
+1. Import `SHWETHA-1315/Electricity-billing-system` from the [Vercel New Project page](https://vercel.com/new).
+2. Keep the project root as the repository root. Vercel detects the Express app in `server.js`.
+3. Add a PostgreSQL database using a Vercel Marketplace integration such as Neon. Vercel Postgres is no longer available for new projects; integrations supply the connection string as an environment variable.
+4. Add `DATABASE_URL` and `ADMIN_TOKEN` in the Vercel project settings for Production (and Preview if needed). Generate a private random `ADMIN_TOKEN` of at least 32 characters; do not commit it to Git.
+5. Deploy, open the generated Vercel URL, and enter the same `ADMIN_TOKEN` when the app prompts.
+
 ## Run locally
 
-Requirements: Node.js 20 or later and PostgreSQL.
+Requirements: Node.js 20 or later and PostgreSQL. Set `DATABASE_URL` and a private `ADMIN_TOKEN`, then run:
 
 ```bash
 npm install
 ```
 
-Set `DATABASE_URL` to your PostgreSQL connection string and set a private `ADMIN_TOKEN` (at least 32 random characters), then run:
-
-```bash
-npm start
-```
-
-Open `http://localhost:10000`. The browser will ask for `ADMIN_TOKEN` on first connection and remember it for that browser profile.
-
-## Deploy on Render
-
-1. Push the contents of this `electricity-billing` folder to a GitHub, GitLab, or Bitbucket repository.
-2. Open [Render Blueprint](https://dashboard.render.com/blueprint/new) and connect that repository. Select this folder as the Blueprint root if it is inside a larger repository.
-3. Review `render.yaml`. Render will provision the Node web service and PostgreSQL database.
-4. Enter a private random value for `ADMIN_TOKEN` when prompted. Do not put the value in source control. A password manager can generate one.
-5. Apply the Blueprint and wait for the `/api/health` check to pass. Open the service URL and enter the same token in the app.
-
-The Blueprint uses the smallest paid persistent PostgreSQL plan. Render's free Postgres expires after 30 days, so the free plan is not suitable for keeping billing data long term. Check Render's current charges before applying the Blueprint.
+Run `npm start` and open `http://localhost:10000`. The browser asks for `ADMIN_TOKEN` on first connection and remembers it for that browser profile.
 
 ## Data and privacy
 
