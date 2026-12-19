@@ -1,0 +1,23 @@
+databases:
+  - name: current-billing-db
+    databaseName: current_billing
+    user: current_billing
+    plan: basic-256mb
+    region: singapore
+
+services:
+  - type: web
+    name: current-electricity-billing
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: current-billing-db
+          property: connectionString
+      - key: ADMIN_TOKEN
+        sync: false
